@@ -84,7 +84,7 @@ class Sorter {
 
     void sequential_rec(iterator begin, iterator end);
 
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
     void parallelSortPrimary(iterator begin, iterator end, int num_threads,
                              BufferStorage& buffer_storage,
                              std::vector<std::shared_ptr<SubThreadPool>>& tp_trash);
@@ -143,9 +143,9 @@ class Sorter {
     template <bool kEqualBuckets, bool kIsParallel>
     void permuteBlocks();
 
-#ifdef _REENTRANT
+#ifdef IPS4O_PARALLEL
     inline std::pair<int, diff_t> saveMargins(int last_bucket);
-#endif // _REENTRANT
+#endif // IPS4O_PARALLEL
 
     template <bool kIsParallel>
     void writeMargins(int first_bucket, int last_bucket, int overflow_bucket,
@@ -182,7 +182,7 @@ inline void sort(It begin, It end, Comp comp);
 template <class It>
 inline void sort(It begin, It end);
 
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
 namespace parallel {
 
 template <class It, class Comp>
@@ -192,5 +192,5 @@ template <class It>
 inline void sort(It begin, It end);
 
 }  // namespace parallel
-#endif  // _REENTRANT
+#endif  // IPS4O_PARALLEL
 }  // namespace ips4o

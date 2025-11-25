@@ -50,7 +50,7 @@ int main(int argc, char** argv) {
         e = dist(gen);
     }
 
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
     ips4o::parallel::sort(v.begin(), v.end(), std::less<>{});
 #else
     ips4o::sort(v.begin(), v.end(), std::less<>{});

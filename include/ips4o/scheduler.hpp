@@ -42,9 +42,9 @@
 #include <numeric>
 #include <vector>
 
-#ifdef _REENTRANT
+#ifdef IPS4O_PARALLEL
 #include <tbb/concurrent_queue.h>
-#endif // _REENTRANT
+#endif // IPS4O_PARALLEL
 
 namespace ips4o {
 namespace detail {
@@ -114,7 +114,7 @@ class PrivateQueue {
     size_t m_off;
 };
 
-#ifdef _REENTRANT
+#ifdef IPS4O_PARALLEL
 
 template <class Job>
 class Scheduler {
@@ -169,6 +169,6 @@ class Scheduler {
     std::atomic_uint64_t m_num_idle_threads;
     const size_t m_num_threads;
 };
-#endif // _REENTRANT
+#endif // IPS4O_PARALLEL
 }  // namespace detail
 }  // namespace ips4o

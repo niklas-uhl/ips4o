@@ -49,7 +49,7 @@ namespace detail {
 /**
  * Saves margins at thread boundaries.
  */
-#ifdef _REENTRANT
+#ifdef IPS4O_PARALLEL
 template <class Cfg>
 std::pair<int, typename Cfg::difference_type> Sorter<Cfg>::saveMargins(int last_bucket) {
     // Find last bucket boundary in this thread's area
@@ -81,7 +81,7 @@ std::pair<int, typename Cfg::difference_type> Sorter<Cfg>::saveMargins(int last_
 
     return {last_bucket, end - tail};
 }
-#endif // _REENTRANT
+#endif // IPS4O_PARALLEL
 
 /**
  * Fills margins from buffers.

@@ -42,7 +42,7 @@
 #include <type_traits>
 #include <utility>
 
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
 #include "thread_pool.hpp"
 #endif
 
@@ -191,7 +191,7 @@ struct Config {
      * Returns the number of threads that should be used for the given input range.
      */
     template <class It>
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
     static constexpr int numThreadsFor(const It& begin, const It& end, int max_threads) {
         const std::ptrdiff_t blocks =
                 (end - begin) * sizeof(decltype(*begin)) / kBlockSizeInBytes;
@@ -204,7 +204,7 @@ struct Config {
 };
 
 template <class It_, class Comp_, class Cfg = Config<>
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
           , class ThreadPool_ = DefaultThreadPool
 #endif
         >
@@ -230,7 +230,7 @@ struct ExtendedConfig : public Cfg {
      */
     using less = Comp_;
 
-#if defined(_REENTRANT)
+#if defined(IPS4O_PARALLEL)
 
     /**
      * Thread pool for parallel algorithm.

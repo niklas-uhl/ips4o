@@ -45,9 +45,9 @@
 #include <utility>
 #include <vector>
 
-#ifdef _REENTRANT
+#ifdef IPS4O_PARALLEL
 #include <tbb/concurrent_queue.h>
-#endif // _REENTRANT
+#endif // IPS4O_PARALLEL
 
 #include "ips4o_fwd.hpp"
 #include "bucket_pointers.hpp"
@@ -226,7 +226,7 @@ struct BigTask {
     bool has_task;
 };
 
-#ifdef _REENTRANT
+#ifdef IPS4O_PARALLEL
 /**
  * Data shared between all threads.
  */
@@ -278,7 +278,7 @@ struct Sorter<Cfg>::SharedData {
         scheduler.reset();
     }
 };
-#endif // _REENTRANT
+#endif // IPS4O_PARALLEL
 
 }  // namespace detail
 }  // namespace ips4o
