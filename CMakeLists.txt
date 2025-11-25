@@ -6,10 +6,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/)
 include(default_build_type)
 
-SET(CMAKE_CXX_STANDARD 17)
-
 add_library(ips4o INTERFACE)
 target_include_directories(ips4o INTERFACE include/)
+target_compile_features(ips4o INTERFACE cxx_std_17)
 
 option(IPS4O_OPTIMIZE_FOR_NATIVE "Build with -march=native" ON)
 if (IPS4O_OPTIMIZE_FOR_NATIVE)
