@@ -117,15 +117,20 @@ std::pair<int, bool> Sorter<Cfg>::partition(const iterator begin, const iterator
     const int overflow_bucket = computeOverflowBucket();
 
     // Block Permutation
-    if (use_equal_buckets)
+    if (use_equal_buckets) 
         permuteBlocks<true, kIsParallel>();
     else
         permuteBlocks<false, kIsParallel>();
 
-    if constexpr (kIsParallel && overflow_)
+    if constexpr (kIsParallel) {
+      if (overflow_) {
         shared_->overflow = &local_.overflow;
+      }
+    }
 
-    if constexpr (kIsParallel) shared_->sync.barrier();
+    if constexpr (kIsParallel) {
+      shared_->sync.barrier();
+    }
 
 #ifdef IPS4O_TIMER
     g_permutation.stop(end - begin, "perm");
